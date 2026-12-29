@@ -3,7 +3,8 @@
 // checked against Shopify's Help Center on 30 Oct 2026 (Content > Menus; Online Store > Edit theme > Theme settings).
 // Proof numbers come from lib/launch.ts PROOF only.
 
-export type Block = { p: string } | { ul: string[] } | { h: string } | { tip: string };
+// table: the first row is the head. src: where the facts come from (name, address); every number about someone else needs one.
+export type Block = { p: string } | { ul: string[] } | { h: string } | { tip: string } | { table: string[][] } | { src: [string, string][] };
 export interface Guide { slug: string; title: string; description: string; date: string; minutes: number; body: Block[] }
 
 export const GUIDES: Guide[] = [
@@ -203,6 +204,112 @@ export const GUIDES: Guide[] = [
       { tip: "If a popup covers Add to cart, look in that app's settings for a delay or a \"don't show on product pages\" option before removing the app." },
       { h: "Check both, every day" },
       { p: "BugRadar opens your store every day in a desktop browser and in a mobile browser, and tells you which one broke, so a problem that only exists on phones doesn't go unnoticed." },
+    ],
+  },
+  {
+    slug: "test-shopify-fake-checkout",
+    title: "How to test your Shopify store for a fake checkout",
+    description: "In October 2026, hijacked apps sent shoppers from the Checkout button to a copy that stole card details. Here's a five-minute test for your store.",
+    date: "2026-12-30",
+    minutes: 4,
+    body: [
+      { p: "In October 2026, attackers got into the systems of at least three Shopify apps and used them to change what happened when a shopper pressed Checkout. Instead of the real checkout, a copy opened and took the card details. The copy then passed the shopper on to the real checkout, so the order arrived as usual and the store owner saw nothing wrong." },
+      { p: "Shopify's own checkout wasn't the way in. The apps were, which is why a store with a clean theme could still be affected." },
+      { h: "The five-minute test" },
+      { ul: [
+        "Open a new private (incognito) window and go to your store.",
+        "Add a product to the cart, open the cart page and press the Checkout button. Press the button itself: typing /checkout into the address bar skips the part that was hijacked.",
+        "Read the address at the top. It should be your own domain, your .myshopify.com address, or shop.app if you use Shop Pay. If you chose another checkout provider yourself, it should be theirs.",
+        "Look closely. A copy uses an address that is almost right, with a letter changed or an unusual ending.",
+        "Stop there. Don't type any card details.",
+        "Do it again on a phone, and once more from the small cart that slides open, if your theme has one.",
+      ] },
+      { tip: "One clean test isn't proof. The October script ran only once per visit, so use a new private window every time, and repeat the test after you add or update an app." },
+      { h: "If a different website opens" },
+      { ul: [
+        "Take a screenshot with the address visible. You'll need it for the next steps.",
+        "In your Shopify admin, open Settings > Apps and look at what you installed or changed most recently. Remove any app you don't recognise.",
+        "Go to Online Store, click Edit theme, open App embeds and switch off the ones you can't explain. Then look inside your apps for any setting that accepts custom code, and check what's in it.",
+        "Contact Shopify Support, send them the screenshot, and ask what to tell customers who ordered while it was happening.",
+        "Run the test again in a new private window before you trust the store.",
+      ] },
+      { h: "What Shopify has changed" },
+      { p: "Since late October 2026, Shopify stores block links to websites Shopify knows are malicious, and ask the shopper to confirm when a website looks suspicious. A brand-new fake address may be on neither list yet, so it's still worth testing yourself." },
+      { h: "Let a robot press the button every day" },
+      { p: "BugRadar adds a product to the cart and presses your store's own Checkout button, in desktop and mobile browsers, every day on the Free plan. If it leads to a website that isn't your checkout, you get an email with the address. It stops there: it never types card details and never places an order. Like the manual test, it's a check from the outside, so keep an eye on your apps too." },
+      { src: [
+        ["Shopify changelog: new protection against unexpected redirects", "https://changelog.shopify.com/posts/new-protection-against-unexpected-redirects"],
+        ["Bear Group: Shopify checkout hijacks, how to protect your store", "https://www.beargroup.com/articles/shopify-checkout-hijacks-october-2026-prevention"],
+        ["Merchant Fraud Journal: hijacked Shopify apps redirected shoppers", "https://www.merchantfraudjournal.com/hijacked-shopify-apps-redirected-shoppers-to-fake-checkouts/"],
+      ] },
+    ],
+  },
+  {
+    slug: "check-shopify-checkout-works-free",
+    title: "How to check that your Shopify checkout works, for free",
+    description: "Nothing in your admin tells you when shoppers can't check out. Four free ways to know, from a two-minute walk to a daily robot.",
+    date: "2026-12-30",
+    minutes: 4,
+    body: [
+      { p: "When a store goes down, someone notices. When only the Checkout button stops working, the store looks fine, visitors keep coming and orders quietly stop. An app update, a theme change or a payment setting can all do it. These four checks cost nothing." },
+      { h: "1. Walk to the checkout yourself" },
+      { p: "Open your store in a private window, add a product, open the cart and press Checkout. The checkout page should open with the right product and price. Stop before paying. Do it once in a desktop browser and once on your phone. It takes two minutes, so do it after every theme change and every new app." },
+      { h: "2. Place a test order" },
+      { p: "Walking to the checkout doesn't prove that a payment goes through. For that, Shopify lets you place an order with its test payment gateway, or with Shopify Payments in test mode, without charging anyone." },
+      { ul: [
+        "Pick a quiet hour. While your payment provider is in store-wide test mode, customers can't place real orders.",
+        "Turn test mode off the moment you're done, then open the checkout once more to be sure.",
+        "Cash on delivery and bank transfer have no test mode. For those, place a real order and cancel it.",
+        "You can also pay with your own card, then cancel and refund the order. Your payment provider may keep its fee.",
+      ] },
+      { h: "3. Look for the day orders stopped" },
+      { p: "In your Shopify admin, open Analytics and find the steps from visit to order: added to cart, reached checkout, completed checkout. If people still add to cart but nobody reaches the checkout, press that button yourself right away. This tells you late, but it catches what you didn't think to test." },
+      { h: "4. Rule out everyone else" },
+      { p: "Sometimes it isn't your store. Look at shopifystatus.com for Shopify itself, and at bugradar.in/payments-status for payment providers such as Razorpay and GoKwik, before you start changing settings." },
+      { tip: "Write down the last time the checkout worked. When something breaks, \"it worked on Tuesday, and we added this app on Wednesday\" saves hours." },
+      { h: "Or let a robot walk it every day" },
+      { p: "BugRadar shops on your store every day in desktop and mobile browsers: it adds a product, opens the cart and goes to the checkout page, and emails you when it can't get there. It never pays and never places an order, so a test order (step 2) is still the only proof that a payment goes through. The Free plan does this once a day, Pro every 4 hours." },
+      { src: [
+        ["Shopify Help Center: processing a test order", "https://help.shopify.com/en/manual/checkout-settings/test-orders/processing-test-order"],
+      ] },
+    ],
+  },
+  {
+    slug: "shopify-store-monitoring-apps-compared",
+    title: "Shopify store monitoring apps compared: prices and what they test",
+    description: "Uptime, Shoptest, Online for Orders, CartPulse and our own app BugRadar, side by side: price, how often they test buying, and who each one suits.",
+    date: "2026-12-30",
+    minutes: 5,
+    body: [
+      { p: "These apps all answer the same question: can shoppers buy right now? They differ in price, in how often they look, and in what they look at. BugRadar is ours, so read this knowing that. Everything about the others comes from their own pages in the Shopify App Store, read between 14 November and 24 December 2026. Prices change, so check the page before you decide." },
+      { table: [
+        ["App", "Price a month", "How often it tests buying", "Free trial"],
+        ["BugRadar (ours)", "Free, or $19", "Once a day on Free, every 4 hours on Pro, and after a theme is published", "Free plan, 14 days of Pro"],
+        ["Online for Orders", "$9, $24 or $49", "Daily, hourly or every 15 minutes, and after a theme is published", "14 days"],
+        ["CartPulse", "$29, $49 or $149", "Every 60, 30 or 10 minutes", "7 days"],
+        ["Uptime", "$29, $99 or $299", "After a theme update, from the $99 plan. Its page gives no other schedule", "7 days"],
+        ["Shoptest", "$59, $149 or $299", "Every 3 hours, every hour or every 15 minutes", "30 days"],
+      ] },
+      { h: "Which one suits you" },
+      { ul: [
+        "You take many orders an hour, and a broken checkout costs you real money within minutes: look at the apps that test every 10 or 15 minutes. BugRadar isn't that fast.",
+        "You look after several stores: CartPulse covers 3 to 25 stores on one plan.",
+        "You want your own steps tested, not a standard list: Shoptest and Uptime let you set up several journeys.",
+        "You want an app with a long record: Uptime has been in the App Store since 2022 and has the most reviews of these five. The other four, ours included, launched in 2026.",
+        "You have a small or new store, or you want to know about broken links and wrong prices as well as the checkout: that's what BugRadar is made for, and its Free plan has no end date.",
+      ] },
+      { h: "Looking for an alternative to Uptime?" },
+      { p: "Its $29 plan watches Shopify's status page and two of your apps. Tests of your own store start on the $99 plan. If what you need is \"tell me when add to cart or checkout breaks\", the other four do that for less. If you need checks in several countries or a headless store, Uptime's $299 plan lists both, and we don't offer either." },
+      { h: "What none of them can promise" },
+      { p: "All of them test from the outside, like a shopper. None can see a payment that your bank refuses, or a problem that only one customer has. Shopify can also slow a robot down, and then a good app says \"we couldn't test this\" instead of \"all fine\". Ask any app you try what it tells you on a day it couldn't get in." },
+      { h: "How to try one" },
+      { p: "Install it, wait for the first result, then break something small on purpose: unpublish a page that your menu links to, and see how long the message takes and whether it tells you what to do. Put the page back afterwards." },
+      { src: [
+        ["Uptime in the Shopify App Store", "https://apps.shopify.com/uptime"],
+        ["Shoptest in the Shopify App Store", "https://apps.shopify.com/shoptest"],
+        ["Online for Orders in the Shopify App Store", "https://apps.shopify.com/online-for-orders"],
+        ["CartPulse in the Shopify App Store", "https://apps.shopify.com/cartpulse-5"],
+      ] },
     ],
   },
 ];
