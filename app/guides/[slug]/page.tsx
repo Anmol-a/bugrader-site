@@ -34,6 +34,8 @@ export default async function GuidePage({ params }: Props) {
             "h" in b ? <h2 key={i} className="font-display text-[22px] font-semibold mt-5">{b.h}</h2>
             : "ul" in b ? <ul key={i} className="list-disc pl-6 flex flex-col gap-2">{b.ul.map((t) => <li key={t}>{t}</li>)}</ul>
             : "tip" in b ? <p key={i} className="border-l-2 border-gold pl-4 text-ink-soft">{b.tip}</p>
+            : "table" in b ? <GuideTable key={i} rows={b.table} />
+            : "src" in b ? <p key={i} className="text-[13.5px] text-ink-soft">Sources: {b.src.map(([name, url], k) => <span key={url}>{k > 0 && " · "}<a href={url} target="_blank" rel="noopener nofollow" className="underline underline-offset-2">{name}</a></span>)}</p>
             : <p key={i}>{b.p}</p>)}
         </div>
         <div className="mt-12 pt-8 border-t border-line flex flex-wrap items-center gap-4">
@@ -48,5 +50,24 @@ export default async function GuidePage({ params }: Props) {
         </div>
       </div>
     </article>
+  );
+}
+
+/** A small table; on a phone each row becomes its own block, so nothing scrolls sideways. */
+function GuideTable({ rows }: { rows: string[][] }) {
+  const [head, ...body] = rows;
+  return (
+    <table className="w-full text-[14.5px] leading-snug border-collapse block md:table">
+      <thead className="hidden md:table-header-group"><tr>{head.map((h) => <th key={h} scope="col" className="text-left font-semibold border-b border-line py-3 pr-4">{h}</th>)}</tr></thead>
+      <tbody className="block md:table-row-group">
+        {body.map((r) => (
+          <tr key={r[0]} className="block md:table-row border-b border-line py-3 md:py-0">
+            {r.map((c, k) => k === 0
+              ? <th key={k} scope="row" className="block md:table-cell text-left align-top font-semibold md:py-3 md:pr-4">{c}</th>
+              : <td key={k} className="block md:table-cell align-top md:py-3 md:pr-4"><span className="md:hidden text-ink-soft">{head[k]}: </span>{c}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
